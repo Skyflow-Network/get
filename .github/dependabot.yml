@@ -1,6 +1,16 @@
 version: 2
 updates:
+  # Actions are pinned to a commit with the version as a comment; Dependabot
+  # updates both. The wait keeps a release that turns out to be compromised
+  # from being proposed on its first days.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        update-types:
+          - minor
+          - patch
